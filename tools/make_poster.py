@@ -9,16 +9,15 @@ GREEN,INK='#0F5C4A','#1F2A37'
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'
 def font(sz,b=False): return ImageFont.truetype(F%('-Bold' if b else ''),sz)
 im=Image.new('RGB',(W,H),'white'); d=ImageDraw.Draw(im)
-BAND=660
+BAND=780
 d.rectangle([0,0,W,BAND],fill=GREEN)
-logo=Image.open(os.path.join(ROOT,'tools','logo-v.png')).convert('RGBA')
-lh=400; lw=int(logo.width*lh/logo.height); logo=logo.resize((lw,lh),Image.LANCZOS)
-pad=26; cx=(W-(lw+2*pad))//2
-d.rounded_rectangle([cx,40,cx+lw+2*pad,40+lh+2*pad],radius=36,fill='white')
-im.paste(logo,(cx+pad,40+pad),logo)
+logo=Image.open(os.path.join(ROOT,'tools','logo-r.png')).convert('RGBA')
+lh=360; lw=int(logo.width*lh/logo.height); logo=logo.resize((lw,lh),Image.LANCZOS)
+im.paste(logo,((W-lw)//2,50),logo)
 def center(t,y,f,fill):
     w=d.textlength(t,font=f); d.text(((W-w)/2,y),t,font=f,fill=fill)
-center('Bekal Fikih MIAN',40+lh+2*pad+30,font(104,True),'white')
+center('Bekal Fikih MIAN',50+lh+30,font(104,True),'white')
+center('Daurah Akbar MIAN · 28–29 November 2026',50+lh+30+140,font(56,True),'#FAC775')
 center('Pindai untuk membuka aplikasi',BAND+50,font(80,True),INK)
 q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q,box_size=1,border=4)
 q.add_data(URL);q.make(fit=True)
@@ -35,7 +34,6 @@ steps=['1. Buka tautan ini saat ada sinyal (cukup sekali).',
 y+=130
 for s in steps:
     d.text((300,y),s,font=font(64),fill=INK); y+=100
-center('Daurah Akbar MIAN · 28–29 November 2026',y+60,font(58,True),GREEN)
-print('tinggi isi',y+120,'dari',H)
+print('tinggi isi',y,'dari',H)
 im.save(os.path.join(ROOT,'qr','poster-qr-a4.png'),dpi=(300,300))
 im.save(os.path.join(ROOT,'qr','poster-qr-a4.pdf'),resolution=300)
