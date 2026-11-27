@@ -4,4 +4,4 @@ Teman belajar fikih berbasis web seluler (satu berkas HTML, bisa dipasang ke lay
 
 - `tools/make_assets.py` — ikon, font lokal, QR
 
-Isi disusun dari rekaman kajian dan syarah al-Bayan, belum direview ustadz. Font: Amiri, Noto Naskh Arabic, Plus Jakarta Sans (SIL OFL 1.1; lihat `fonts/LICENSES.txt`).
+Isi disusun dari rekaman kajian dan syarah al-Bayan. Font: Amiri, Noto Naskh Arabic, Plus Jakarta Sans (SIL OFL 1.1; lihat `fonts/LICENSES.txt`).
