@@ -357,7 +357,7 @@ thaharah:[
  matan:'الثَّالِثُ: الْتِقَاءُ بَشَرَتَيْ رَجُلٍ وَامْرَأَةٍ كَبِيرَيْنِ أَجْنَبِيَّيْنِ. الرَّابِعُ: مَسُّ قُبُلِ الْآدَمِيِّ أَوْ حَلْقَةِ دُبُرِهِ بِبَطْنِ الرَّاحَةِ أَوْ بُطُونِ الْأَصَابِعِ.',
  N:{
  s:{q:'Apa yang tersentuh?',o:[['Kulit lawan jenis','q1'],['Rambut, kuku, atau gigi lawan jenis','rT1'],['Kemaluan (qubul) atau lingkaran dubur manusia','q3']]},
- q1:{q:'Apakah keduanya sudah mencapai usia yang umumnya menimbulkan syahwat?',more:'Tidak disyaratkan baligh. Ustadz menegaskannya di Sesi 1 dan diulang di awal Sesi 3.',o:[['Ya, keduanya','q2'],['Belum, salah satunya masih anak kecil','rT2']]},
+ q1:{q:'Apakah keduanya sudah mencapai usia yang umumnya menimbulkan syahwat?',more:'Tidak disyaratkan baligh. Ustadz menegaskannya saat membahas wudhu dan mengulangnya di awal pembahasan najis & tayammum.',o:[['Ya, keduanya','q2'],['Belum, salah satunya masih anak kecil','rT2']]},
  q2:{q:'Apakah ia mahram?',more:'Mahram menurut ustadz ada 18: 7 karena nasab, 7 karena persusuan, 4 karena pernikahan (mertua, anak tiri bila ibunya sudah digauli, ibu tiri, menantu). Rincian ini perlu dicek ke al-Bayan.',o:[['Bukan mahram','rB1'],['Mahram','rT3']]},
  q3:{q:'Dengan bagian tangan yang mana?',more:'Bagian dalam telapak dan jari, yaitu bagian yang tidak terlihat ketika kedua telapak ditempelkan.',o:[['Bagian dalam telapak atau jari','rB2'],['Ujung jari, sela jari, atau punggung tangan','rT4']]},
  rB1:{r:'no',t:'Wudhu batal',d:'Bersentuhan kulit laki-laki dan perempuan yang sama-sama dewasa dan bukan mahram.',p:'hlm. 70–75'},
@@ -563,7 +563,7 @@ kaidah:[
  {st:[2],warn:true,t:'Jima\' saat haidh termasuk dosa besar.',p:'159'},
  {st:[3],t:'Darah berhenti: puasa langsung halal walau belum mandi. Keharaman lainnya tetap berlaku sampai mandi.',p:'160'}]};
 let MX=0,MXG=false;
-const REVIEW=false, APPVER='v0.40';
+const REVIEW=false, APPVER='v0.41';
 function rk(c){return REVIEW?`<span class="rk">${c}</span>`:'';}
 const RVBAR=`<div class="rvbar">DRAF ${APPVER} · untuk review asatidzah, belum untuk peserta · <a href="#beranda" onclick="setTimeout(()=>{const g=document.getElementById('rvg');g&&g.scrollIntoView()},50)">cara memberi catatan</a></div>`;
 function reviewGuideHTML(){return `<div class="card rvguide" id="rvg" style="margin-top:14px;border:2px solid #B4232A"><b style="font-size:16px">Panduan review untuk asatidzah</b>
@@ -580,7 +580,7 @@ function reviewGuideHTML(){return `<div class="card rvguide" id="rvg" style="mar
 <tr><td>${rk('M98.2')}</td><td>Matan + terjemah hlm. 98, kalimat ke-2</td></tr>
 <tr><td>${rk('P202')}</td><td>Halaman fasal hlm. 202 (fasal tanpa pohon)</td></tr>
 <tr><td>${rk('A:lupa-rukun/q1')}</td><td>Diagram alur, langkah q1</td></tr></table>
-<p class="muted" style="margin-top:8px">Bila tidak menemukan kode, sebut saja Sesi/halaman dan kalimatnya. Progres kuis hanya tersimpan di HP Antum, tidak dikirim ke mana pun.</p></div>`;}
+<p class="muted" style="margin-top:8px">Bila tidak menemukan kode, sebut saja bahasan/halaman dan kalimatnya. Progres kuis hanya tersimpan di HP Antum, tidak dikirim ke mana pun.</p></div>`;}
 function viewMatriks(key){
   const F=DETAIL[key],r=REGIONS.find(x=>x.id===F.bab);
   const S2={H:['Haram','cat-pembatal','i-ban','✕'],B:['Boleh','cat-sunnah','i-check','✓'],S:['Haram bila mengotori','cat-pembatal','i-ban','✕*'],R:['Perlu konfirmasi','cat-makruh','i-quiz','?']};
@@ -643,6 +643,7 @@ function flowHTML(rid){
 window.flowPick=function(i){const F=Object.values(FLOWS).flat().find(x=>x.id===FL.f);const o=F.N[FL.node].o[i];FL.path.push(o[0]);FL.node=o[1];render();
   if(F.N[FL.node].r){S.flowDone=S.flowDone||{};if(!S.flowDone[F.id]){S.flowDone[F.id]=1;save();toast(pick([`<b>Bagus${nm()}!</b> Kamu sampai di kesimpulan. Coba tekan Ulang dan pilih jalur lain.`,`<b>Sudah sampai${nm()}!</b> Bandingkan dengan jalur lain supaya polanya terlihat.`]));}}};
 const countF=r=>{let n=0;const w=a=>a.forEach(x=>{n++;if(x.k)w(x.k)});w(TREE[r]||[]);return n;};
+const BN={1:'Wudhu',2:'Adab, mandi & hukum air',3:'Najis & tayammum',4:'Haid, nifas & syarat shalat',5:'Rukun & sunnah shalat',6:"Pembatal, sujud, jamaah & Jum'at",7:'Jenazah & zakat',8:'Puasa, haji & jual beli'};
 const SESSIONS=[
  {n:1,day:'Sabtu, 28 Nov',region:'thaharah',regions:['thaharah'],title:'Wudhu: fardhu, sunnah, pembatal, larangan hadats kecil',f:[1,7],pp:[43,81],v:'ZKJ3_0B9U-I',dur:'1:09:47'},
  {n:2,day:'Sabtu, 28 Nov',region:'thaharah',regions:['thaharah'],title:'Adab buang hajat, mandi, syarat thaharah & hukum air',f:[8,17],pp:[82,120],v:'dDr8N3ZnaqA',dur:'1:13:32'},
@@ -716,7 +717,7 @@ const QUIZ1=[
   tm:3135,p:'hlm. 70–75 (matan)'},
  
  {q:'Bersentuhan kulit laki-laki dan perempuan baru membatalkan wudhu jika keduanya sudah baligh.',a:false,
-  e:'Cukup keduanya sudah mencapai usia yang umumnya menimbulkan syahwat (كَبِيرَيْنِ), tidak disyaratkan baligh. Ustadz menegaskannya lagi di Sesi 3. Syarat lain: bukan mahram dan yang bersentuhan kulit.',
+  e:'Cukup keduanya sudah mencapai usia yang umumnya menimbulkan syahwat (كَبِيرَيْنِ), tidak disyaratkan baligh. Ustadz menegaskannya lagi saat membahas najis & tayammum. Syarat lain: bukan mahram dan yang bersentuhan kulit.',
   tm:3227,p:'hlm. 70–75 (matan + syarah)'},
  {t:'sortir',q:'Bagi orang yang berhadats kecil: haram atau boleh?',bins:['Haram','Boleh'],
   items:[['Shalat sunnah',0],['Thawaf wada\'',0],['Menyentuh sampul mushaf',0],['Menyentuh papan tulis berisi ayat untuk belajar',0],['Membawa tas berisi barang dan mushaf, dengan niat membawa barangnya',1],['Membawa uang dirham/dinar yang bertuliskan ayat',1],['Anak mumayyiz membawa mushaf ke TPQ untuk mengaji',1]],
@@ -1273,7 +1274,7 @@ const FLASH6=[
  {f:'Sujud sahwi: hukum, jumlah, tempat?',b:'Sunnah. Dua sujud walau lupanya berkali-kali, setelah tasyahud akhir dan shalawat, sebelum salam.',c:'sunnah',tm:614},
  {f:'Sebab-sebab sujud sahwi?',b:'Meninggalkan sunnah ab\'adh (walau sengaja); melakukan sesuatu yang membatalkan bila disengaja, tetapi dilakukan karena lupa; memindah rukun qauli (Fatihah saat rukuk, tasyahud saat berdiri).',c:'sunnah',tm:614},
  {f:'Apa saja sunnah ab\'adh dalam matan?',b:'Tasyahud awal (dan duduknya), shalawat Nabi di dalamnya, qunut subuh, berdiri untuk qunut, shalawat Nabi di qunut.',c:'sunnah',tm:614},
- {f:'Imam tidak mengeraskan bacaan subuh/maghrib/isya?',b:'Shalatnya sah, karena jahr hanya sunnah (tanya-jawab Sesi 6).',c:'sunnah',tm:709},
+ {f:'Imam tidak mengeraskan bacaan subuh/maghrib/isya?',b:'Shalatnya sah, karena jahr hanya sunnah (tanya-jawab dengan ustadz).',c:'sunnah',tm:709},
  {f:'Makmum dan sujud sahwi?',b:'Wajib ikut sujud sahwi imam, walau lupanya imam sebelum ia bergabung. Lupa makmum ditanggung imam. Sujud sahwi sendiri, atau sengaja tidak ikut sujud imam, membatalkan shalat (bila tahu).',c:'pembatal',tm:927},
  {f:'Sujud tilawah disunnahkan bagi siapa?',b:'Qari\' (yang membaca), mustami\' (yang sengaja mendengarkan), dan sami\' (yang sekadar mendengar).',c:'sunnah',tm:1055},
  {f:'Jumlah ayat sajdah, dan bagaimana dengan surat Shad?',b:'14 ayat (matan; qaul jadid): al-A‘raf, ar-Ra‘d, an-Nahl, al-Isra’, Maryam, al-Hajj (2), al-Furqan, an-Naml, as-Sajdah, Fushshilat, an-Najm, al-Insyiqaq, al-‘Alaq. Sujud di surat Shad adalah sujud syukur, bukan sujud tilawah (Minhaj ath-Thalibin; Hasyiyah Qalyubi 1/235).',c:'sunnah',tm:1055},
@@ -1541,7 +1542,7 @@ function regionLit(rid){const ss=SESSIONS.filter(s=>s.regions.includes(rid));ret
 function totalPct(){return Math.round(SESSIONS.filter(s=>passed(s.n)).length/8*100);}
 
 function mapHTML(){
-  return `<div class="map">${REGIONS.map(r=>{const lit=regionLit(r.id);const ns=SESSIONS.filter(s=>s.regions.includes(r.id)),np=ns.filter(s=>passed(s.n)).length;const st=lit?'Lulus ✓':ns.length?`${np}/${ns.length} sesi lulus`:'Belum dimulai';return `<button class="region ${lit?'lit':''}" style="--rc:${r.color};grid-column:span ${r.span[0]};grid-row:span ${r.span[1]}" onclick="openRegion('${r.id}')"><span class="wm ar" style="font-size:${r.span[1]>1?92:54}px">${r.ar}</span><span class="ar rar">${r.ar}</span><span class="rft"><b style="font-size:14px">${r.name}</b><small>${countF(r.id)} bahasan</small><small>${st}</small></span></button>`}).join('')}</div>`;
+  return `<div class="map">${REGIONS.map(r=>{const lit=regionLit(r.id);const ns=SESSIONS.filter(s=>s.regions.includes(r.id)),np=ns.filter(s=>passed(s.n)).length;const st=lit?'Lulus ✓':ns.length?`${np}/${ns.length} bahasan lulus`:'Belum dimulai';return `<button class="region ${lit?'lit':''}" style="--rc:${r.color};grid-column:span ${r.span[0]};grid-row:span ${r.span[1]}" onclick="openRegion('${r.id}')"><span class="wm ar" style="font-size:${r.span[1]>1?92:54}px">${r.ar}</span><span class="ar rar">${r.ar}</span><span class="rft"><b style="font-size:14px">${r.name}</b><small>${countF(r.id)} bahasan</small><small>${st}</small></span></button>`}).join('')}</div>`;
 }
 
 
@@ -1559,7 +1560,7 @@ function usersHTML(sapa){const o=uStore(),ids=Object.keys(o).filter(k=>k!==S.uid
 const NT_TAGS={tambahan:['Tambahan','cat-sunnah'],tanya:['Pertanyaan','cat-wajib'],ingat:['Pengingat','cat-syarat']};
 let NT={k:null,open:false,tag:'tambahan',id:null,draft:''};
 function ntKeyOk(v){return /^(fasal|sesi|bab)-/.test(v);}
-function ntLabel(k){if(k.startsWith('sesi-'))return 'Sesi '+k.slice(5);if(k.startsWith('fasal-')){const f=DETAIL[k.slice(6)];return f?f.judul:k;}if(k.startsWith('bab-')){const r=REGIONS.find(x=>x.id===k.slice(4));return r?'Bab '+r.name:k;}return k;}
+function ntLabel(k){if(k.startsWith('sesi-'))return BN[+k.slice(5)]||k;if(k.startsWith('fasal-')){const f=DETAIL[k.slice(6)];return f?f.judul:k;}if(k.startsWith('bab-')){const r=REGIONS.find(x=>x.id===k.slice(4));return r?'Bab '+r.name:k;}return k;}
 function ntList(k){return (S.notes&&S.notes[k])||[];}
 function ntCount(){return Object.keys(S.notes||{}).reduce((a,k)=>a+(S.notes[k]||[]).length,0);}
 function ntItem(n){const t=NT_TAGS[n.tag]||NT_TAGS.ingat;return `<div style="border-top:1px solid var(--line);padding:10px 0 2px;margin-top:10px"><div class="row" style="justify-content:space-between;gap:6px"><span class="pill ${t[1]}">${t[0]}</span><span class="row" style="gap:4px"><button class="ntb" onclick="ntEdit('${n.id}')">Ubah</button><button class="ntb" onclick="ntDel('${n.id}')">Hapus</button></span></div><p style="white-space:pre-wrap;margin-top:6px;line-height:1.55">${esc(n.txt)}</p></div>`;}
@@ -1580,7 +1581,7 @@ window.ntQuick=function(){const b=document.getElementById('ntbox');ntOpen();if(b
 function ntAllText(){const ks=Object.keys(S.notes||{});return 'Catatanku - Bekal Fikih'+(S.name?' ('+S.name+')':'')+'\n\n'+ks.map(k=>ntLabel(k)+'\n'+S.notes[k].map(n=>'- ['+NT_TAGS[n.tag][0]+'] '+n.txt).join('\n')).join('\n\n');}
 window.ntCopyAll=function(b){try{navigator.clipboard.writeText(ntAllText()).then(()=>{b.textContent='Tersalin';});}catch(e){}};
 function viewCatatan(){const ks=Object.keys(S.notes||{}).filter(k=>(S.notes[k]||[]).length);
- const body=ks.length?ks.map(k=>`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(ntLabel(k))}</b><a href="#${k}" onclick="window.scrollTo(0,0)" style="font-size:13px">Buka halaman</a></div>${S.notes[k].map(n=>{const t=NT_TAGS[n.tag]||NT_TAGS.ingat;return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><span class="pill ${t[1]}">${t[0]}</span><p style="white-space:pre-wrap;margin-top:6px;line-height:1.55">${esc(n.txt)}</p></div>`;}).join('')}</div>`).join(''):`<div class="card" style="margin-top:14px"><p>Belum ada catatan. Buka halaman sesi atau fasal mana pun, lalu ketuk <b>＋ Catatanku</b> di bagian bawahnya.</p></div>`;
+ const body=ks.length?ks.map(k=>`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(ntLabel(k))}</b><a href="#${k}" onclick="window.scrollTo(0,0)" style="font-size:13px">Buka halaman</a></div>${S.notes[k].map(n=>{const t=NT_TAGS[n.tag]||NT_TAGS.ingat;return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><span class="pill ${t[1]}">${t[0]}</span><p style="white-space:pre-wrap;margin-top:6px;line-height:1.55">${esc(n.txt)}</p></div>`;}).join('')}</div>`).join(''):`<div class="card" style="margin-top:14px"><p>Belum ada catatan. Buka halaman bahasan atau fasal mana pun, lalu ketuk <b>＋ Catatanku</b> di bagian bawahnya.</p></div>`;
  return `<h1>Catatanku</h1><p class="muted">${ntCount()} catatan pribadi, dikelompokkan per halaman. Ubah atau hapus dari halaman asalnya.</p>${ks.length?`<div style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px"><button class="dbtn fbb" onclick="ntCopyAll(this)">Salin semua catatan</button></div>`:''}${body}`;}
 function ntHomeCard(){const n=ntCount();return `<div class="card" style="margin-top:12px;padding:10px 14px"><div class="row" style="justify-content:space-between;gap:8px"><span><b>Catatanku</b><span class="muted"> · ${n?n+' catatan':'belum ada'}</span></span><button class="dbtn2 fbb" style="min-height:36px;padding:0 14px" onclick="go('catatan')">Buka</button></div></div>`;}
 function viewSapa(){return viewSapa0()+usersHTML(true);}
@@ -1595,13 +1596,13 @@ function viewSapa0(){
 window.saveName=function(){const v=($('#nmin').value||'').trim().replace(/\s+/g,' ').slice(0,30);if(!v){$('#nmerr').textContent='Tulis namamu dulu, atau pilih "Nanti saja".';return;}
   const first=!S.name;S.name=v;S.skipName=false;save();
   if(location.hash.slice(1)==='setelan'){$('#nmok')&&($('#nmok').textContent='Nama disimpan.');render();}else render();
-  toast(first?`<b>Ahlan, ${esc(v)}!</b> Semoga Allah memudahkan belajarmu. Mulai dari Sesi 1, atau buka Peta kitab untuk melihat keseluruhan.`:`Nama diganti menjadi <b>${esc(v)}</b>.`);};
+  toast(first?`<b>Ahlan, ${esc(v)}!</b> Semoga Allah memudahkan belajarmu. Mulai dari awal kitab (Wudhu), atau buka Peta kitab untuk melihat keseluruhan.`:`Nama diganti menjadi <b>${esc(v)}</b>.`);};
 function viewBeranda(){
   if(!S.name&&!S.skipName)return viewSapa();
   const pct=totalPct();
-  return `<div class="hero"><img class="hlogo" src="${LOGO_R}" alt="${MIAN_ALT}" width="160" height="164"><svg class="hpat" viewBox="0 0 120 120" aria-hidden="true"><defs><pattern id="st8" width="30" height="30" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.2"><rect x="8" y="8" width="14" height="14"/><rect x="8" y="8" width="14" height="14" transform="rotate(45 15 15)"/></g></pattern></defs><rect width="120" height="120" fill="url(#st8)"/></svg><div style="position:relative"><p class="hk">${S.name?`Ahlan, <b style="color:#FAC775">${esc(S.name)}</b>`:'Daurah Akbar MIAN'}</p><h1 style="color:#fff;font-size:26px;margin:4px 0 0">Bekal Fikih MIAN</h1><p class="ar" style="color:#FAC775;font-size:22px;direction:rtl;text-align:left">المُخْتَصَرُ اللَّطِيفُ</p><p class="hk">bersama Ustadz Abu Husain Agus Waluyo</p><span class="hdate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>28–29 November 2026</span><div class="hprog"><div class="row" style="justify-content:space-between"><span>Penguasaan kitab</span><b>${pct}%</b></div><div class="bar" style="background:rgba(255,255,255,.25);margin-top:6px"><i style="width:${pct}%;background:#FAC775"></i></div><p style="font-size:12px;opacity:.85;margin-top:6px">${(()=>{const np=SESSIONS.filter(x=>passed(x.n)).length,fd=SESSIONS.reduce((a,x)=>a+flashDone(x.n),0);return np||fd?`${np} dari 8 sesi lulus · ${fd} kartu dikuasai${np===8?' · MasyaAllah, tuntas!':''}`:'Lulus kuis 80%+ untuk memenuhi warna peta.';})()}</p></div></div></div>
+  return `<div class="hero"><img class="hlogo" src="${LOGO_R}" alt="${MIAN_ALT}" width="160" height="164"><svg class="hpat" viewBox="0 0 120 120" aria-hidden="true"><defs><pattern id="st8" width="30" height="30" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.2"><rect x="8" y="8" width="14" height="14"/><rect x="8" y="8" width="14" height="14" transform="rotate(45 15 15)"/></g></pattern></defs><rect width="120" height="120" fill="url(#st8)"/></svg><div style="position:relative"><p class="hk">${S.name?`Ahlan, <b style="color:#FAC775">${esc(S.name)}</b>`:'Daurah Akbar MIAN'}</p><h1 style="color:#fff;font-size:26px;margin:4px 0 0">Bekal Fikih MIAN</h1><p class="ar" style="color:#FAC775;font-size:22px;direction:rtl;text-align:left">المُخْتَصَرُ اللَّطِيفُ</p><p class="hk">bersama Ustadz Abu Husain Agus Waluyo</p><span class="hdate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>28–29 November 2026</span><div class="hprog"><div class="row" style="justify-content:space-between"><span>Penguasaan kitab</span><b>${pct}%</b></div><div class="bar" style="background:rgba(255,255,255,.25);margin-top:6px"><i style="width:${pct}%;background:#FAC775"></i></div><p style="font-size:12px;opacity:.85;margin-top:6px">${(()=>{const np=SESSIONS.filter(x=>passed(x.n)).length,fd=SESSIONS.reduce((a,x)=>a+flashDone(x.n),0);return np||fd?`${np} dari 8 bahasan lulus · ${fd} kartu dikuasai${np===8?' · MasyaAllah, tuntas!':''}`:'Lulus kuis 80%+ untuk memenuhi warna peta.';})()}</p></div></div></div>
   ${REVIEW?reviewGuideHTML():infoCards()+ntHomeCard()}<h2>Peta perjalanan</h2>${mapHTML()}
-  <h2>8 sesi</h2><div class="stack">${SESSIONS.map(s=>`<button class="card row" style="text-align:left" onclick="go('sesi-${s.n}')"><span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;${(()=>{const rc=(REGIONS.find(x=>x.id===s.region)||{}).color;return passed(s.n)?`background:${rc||'var(--brand)'};color:#fff`:rc?`background:color-mix(in srgb,${rc} 18%,var(--card));color:${rc};font-weight:700`:'background:var(--nt-bg)'})()}">${passed(s.n)?ico('i-check'):s.n}</span><span style="flex:1"><b style="font-size:15px">Sesi ${s.n}</b><br><span class="muted">${s.day} · ${s.title}</span></span>${S.quiz[s.n]!=null?`<span class="muted">${S.quiz[s.n]}%</span>`:''}</button>`).join('')}</div>`;
+  ${S.last&&ntLabel(S.last)!==S.last?`<button class="card row" style="text-align:left;margin-top:14px;width:100%" onclick="go('${S.last}')"><span style="flex:1"><span class="muted" style="font-size:12px">Lanjutkan terakhir dibuka</span><br><b>${esc(ntLabel(S.last))}</b></span></button>`:''}<h2>Bahasan menurut urutan kitab</h2><div class="stack">${SESSIONS.map(s=>`<button class="card row" style="text-align:left" onclick="go('sesi-${s.n}')"><span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;${(()=>{const rc=(REGIONS.find(x=>x.id===s.region)||{}).color;return passed(s.n)?`background:${rc||'var(--brand)'};color:#fff`:rc?`background:color-mix(in srgb,${rc} 18%,var(--card));color:${rc};font-weight:700`:'background:var(--nt-bg)'})()}">${passed(s.n)?ico('i-check'):s.n}</span><span style="flex:1"><b style="font-size:15px">${BN[s.n]}</b><br><span class="muted">hlm. ${s.pp[0]}–${s.pp[1]} · ${s.title}</span></span>${S.quiz[s.n]!=null?`<span class="muted">${S.quiz[s.n]}%</span>`:''}</button>`).join('')}</div>`;
 }
 
 function viewPeta(){
@@ -1895,7 +1896,7 @@ const D_SHALAT={
  {t:'Makmum hanya bila imam sujud',ar:'وَلَا يَسْجُدُ الْمَأْمُومُ لِلتِّلَاوَةِ إِلَّا إِذَا سَجَدَ إِمَامُهُ',n:'Sujud sendiri → batal; imam sujud, makmum tak ikut tanpa mufaraqah → batal',more:'Di luar shalat: syarat seperti shalat; rukunnya niat, takbiratul ihram, sujud, duduk, salam.',p:'251–252',tm:1149}]},
 'syarat-imam':{bab:'shalat',tp:254,mk:'shalat-254',c:'syarat',judul:'Syarat imam',ar:'وَتَبْطُلُ الصَّلَاةُ خَلْفَ',p:'254–257',count:'7 tidak sah',sesi:6,quiz:6,intro:'Tidak sah bermakmum kepada:',items:[
  {t:'Altsagh dan arat',ar:'الْأَلْثَغِ وَالْأَرَتِّ',n:'Mengganti huruf; meng-idgham-kan di luar tempatnya',p:'254',tm:1368},
- {t:'Orang yang masih bermakmum',ar:'وَخَلْفَ الْمَأْمُومِ',more:'Masbuq yang sudah ditinggal salam imam boleh dijadikan imam (tanya-jawab Sesi 7).',p:'255',tm:1368},
+ {t:'Orang yang masih bermakmum',ar:'وَخَلْفَ الْمَأْمُومِ',more:'Masbuq yang sudah ditinggal salam imam boleh dijadikan imam (tanya-jawab dengan ustadz).',p:'255',tm:1368},
  {t:'Berhadats, junub, kafir',ar:'وَخَلْفَ الْمُحْدِثِ وَالْجُنُبِ وَالْكَافِرِ',more:'Imam berhadats diketahui setelah shalat → tidak mengulang; di tengah → mufaraqah. Imam kafir/gila → wajib mengulang.',p:'255–256',tm:1368},
  {t:'Ada najis di badan atau pakaiannya',ar:'وَخَلْفَ مَنْ عَلَى بَدَنِهِ أَوْ ثَوْبِهِ نَجَاسَةٌ',n:'Najis yang tampak',p:'256',tm:1368},
  {t:'Faqid ath-thahurain',ar:'وَخَلْفَ فَاقِدِ الْمَاءِ وَالتُّرَابِ',p:'256',tm:1368},
@@ -2653,9 +2654,9 @@ function nodeHTML(n){
 }
 function viewSesi(n){
   const s=SESSIONS.find(x=>x.n===n);
-  const head=`<button onclick="go('beranda')" class="row">${ico('i-left')}Beranda</button><p class="muted" style="margin-top:14px">${s.day}</p><h1>Sesi ${n}</h1><p class="muted">${s.title}</p><p class="muted" style="font-size:13px;margin-top:4px">Fasal #${s.f[0]}–#${s.f[1]} · al-Bayan hlm. ${s.pp[0]}–${s.pp[1]}</p>
+  const head=`<button onclick="go('beranda')" class="row">${ico('i-left')}Beranda</button><p class="muted" style="margin-top:14px">Urutan kitab</p><h1>${BN[n]}</h1><p class="muted">${s.title}</p><p class="muted" style="font-size:13px;margin-top:4px">Fasal #${s.f[0]}–#${s.f[1]} · al-Bayan hlm. ${s.pp[0]}–${s.pp[1]}</p>
   <div class="tabs">${[['pohon','i-tree','Pohon'],['kartu','i-cards','Kartu'],['kuis','i-quiz','Kuis'],['ulang','i-flip','Ulang']].map(([k,i,l])=>`<button class="${tab===k?'on':''}" onclick="setTab(${n},'${k}')">${ico(i)}${l}</button>`).join('')}</div>`;
-  if(tab!=='pohon'&&!QUIZ[n])return head+`<div class="banner">Kartu, kuis, dan flashcard sesi ${n} sedang disusun dari materi kajian. Tab Pohon sudah bisa dibuka.</div>`;
+  if(tab!=='pohon'&&!QUIZ[n])return head+`<div class="banner">Kartu, kuis, dan flashcard bahasan ini sedang disusun dari materi kajian. Tab Pohon sudah bisa dibuka.</div>`;
   let body='';
   if(tab==='pohon'){body=`<p class="muted" style="margin-bottom:10px">Ketuk cabang untuk membuka. Warna menunjukkan jenis hukum.</p><div class="stack">${s.regions.flatMap(r=>(TREE[r]||[]).filter(x=>x.p>=s.pp[0]&&x.p<=s.pp[1])).map(nodeHTML).join('')}</div>`;}
   if(tab==='kartu'){const K=KARTU[n],SF=SESIFLOW[n],FF=SF&&(FLOWS[SF[0]]||[]).find(x=>x.id===SF[1]);body=`${K?`<div class="card"><p class="muted">al-Bayan hlm. ${K.p}${rk('S'+n+'-KA')}</p><div class="row" style="align-items:baseline;margin:4px 0 12px"><span style="font-size:44px;font-weight:700;color:var(--ru-fg);line-height:1">${K.n}</span><b>${K.t}</b></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${K.items.map((t,i)=>`<div class="leaf cat-${K.c}" style="font-size:13px">${ico(CAT[K.c].icon)}${i+1}. ${t}</div>`).join('')}</div></div>`:''}
@@ -2678,15 +2679,15 @@ function quizHTML(n){
     if(!QS.done){QS.done=true;const prev=S.quiz[n]||0,litBefore=REGIONS.filter(r=>regionLit(r.id)).map(r=>r.id);S.quiz[n]=Math.max(prev,pct);save();
       const newLit=REGIONS.filter(r=>regionLit(r.id)&&!litBefore.includes(r.id));const all=SESSIONS.every(x=>passed(x.n));
       let m;
-      if(all&&prev<80&&pct>=80)m=`<b>Bārakallāhu fīk${nm()}!</b> Seluruh 8 sesi sudah lulus. Kitab ini sudah kamu jelajahi tuntas — jaga dengan murajaah flashcard.`;
-      else if(pct===100)m=pick([`<b>MasyaAllah${nm()}!</b> Sempurna, ${pct}% di Sesi ${n}.`,`<b>Sempurna${nm()}!</b> Semua soal Sesi ${n} benar. Alhamdulillah.`]);
-      else if(pct>=80&&prev<80)m=`<b>Alhamdulillah${nm()}, Sesi ${n} lulus!</b> Skormu ${pct}%.`;
-      else if(pct>=80)m=pick([`<b>Bagus${nm()}!</b> ${pct}% — ilmunya makin melekat.`,`<b>Tetap istiqamah${nm()}!</b> Sesi ${n} kembali lulus dengan ${pct}%.`]);
+      if(all&&prev<80&&pct>=80)m=`<b>Bārakallāhu fīk${nm()}!</b> Seluruh 8 bahasan sudah lulus. Kitab ini sudah kamu jelajahi tuntas — jaga dengan murajaah flashcard.`;
+      else if(pct===100)m=pick([`<b>MasyaAllah${nm()}!</b> Sempurna, ${pct}% di bahasan ${BN[n]}.`,`<b>Sempurna${nm()}!</b> Semua soal ${BN[n]} benar. Alhamdulillah.`]);
+      else if(pct>=80&&prev<80)m=`<b>Alhamdulillah${nm()}, ${BN[n]} lulus!</b> Skormu ${pct}%.`;
+      else if(pct>=80)m=pick([`<b>Bagus${nm()}!</b> ${pct}% — ilmunya makin melekat.`,`<b>Tetap istiqamah${nm()}!</b> ${BN[n]} kembali lulus dengan ${pct}%.`]);
       else if(pct>prev)m=`<b>Ada kemajuan${nm()}!</b> Dari ${prev}% naik ke ${pct}%. Sedikit lagi menuju 80%.`;
       else m=pick([`<b>Tetap semangat${nm()}.</b> ${pct}% — buka kartu dan pohon fasalnya, lalu coba lagi.`,`<b>Jangan menyerah${nm()}.</b> Setiap pengulangan menambah paham. Ulangi setelah membaca pembahasannya.`]);
       if(newLit.length&&!all)m+=` Wilayah <b>${newLit.map(r=>r.name).join(', ')}</b> kini menyala penuh di peta.`;
       setTimeout(()=>toast(m),60);}
-    return `<div class="card stack" style="text-align:center"><p class="muted">Hasil kuis</p><span style="font-size:44px;font-weight:700">${pct}%</span><p>${pct>=80?`Lulus${nm()}. Wilayah sesi ini menyala di peta.`:`Belum 80%${nm()}. Ulangi kuisnya setelah membuka kartu dan pohon.`}</p><p class="muted" style="font-size:13px">Skor terbaikmu: ${S.quiz[n]||pct}%</p><p class="muted" style="font-size:13px;margin-top:6px">Ada faidah dari sesi ini? <a href="javascript:void(0)" onclick="ntQuick()">Tulis catatan sekarang</a></p><button class="primary" onclick="QS={i:0,score:0,answered:false};render()">Ulangi kuis</button>${n<8&&pct>=80?`<button onclick="go('sesi-${n+1}')">Lanjut ke Sesi ${n+1}</button>`:''}</div>`;}
+    return `<div class="card stack" style="text-align:center"><p class="muted">Hasil kuis</p><span style="font-size:44px;font-weight:700">${pct}%</span><p>${pct>=80?`Lulus${nm()}. Wilayah bab ini menyala di peta.`:`Belum 80%${nm()}. Ulangi kuisnya setelah membuka kartu dan pohon.`}</p><p class="muted" style="font-size:13px">Skor terbaikmu: ${S.quiz[n]||pct}%</p><p class="muted" style="font-size:13px;margin-top:6px">Ada faidah dari bahasan ini? <a href="javascript:void(0)" onclick="ntQuick()">Tulis catatan sekarang</a></p><button class="primary" onclick="QS={i:0,score:0,answered:false};render()">Ulangi kuis</button>${n<8&&pct>=80?`<button onclick="go('sesi-${n+1}')">Lanjut: ${BN[n+1]}</button>`:''}</div>`;}
   const q=qs[QS.i];
   if(q.t==='urut'){
     if(!QS.shuf){QS.shuf=q.items.map((x,i)=>i).sort(()=>Math.random()-.5);if(QS.shuf.every((v,i)=>v===i))QS.shuf.reverse();QS.pick=[];}
@@ -2733,8 +2734,8 @@ function flashHTML(n){
 }
 window.rate=function(n,idx,ok){const b=S.flash[n];const before=flashDone(n);b[idx]=ok?Math.min(3,b[idx]+1):1;save();FS.i++;FS.flip=false;render();
   const after=flashDone(n),tot=(FLASH[n]||[]).length;
-  if(after>before){if(after===tot)toast(`<b>MasyaAllah${nm()}!</b> Semua ${tot} kartu Sesi ${n} sudah dikuasai.`);
-    else if(after%10===0)toast(pick([`<b>${after} kartu dikuasai${nm()}!</b> Tinggal ${tot-after} lagi di Sesi ${n}.`,`<b>Mantap${nm()}!</b> ${after} dari ${tot} kartu Sesi ${n} sudah di kotak 3.`]));}};
+  if(after>before){if(after===tot)toast(`<b>MasyaAllah${nm()}!</b> Semua ${tot} kartu ${BN[n]} sudah dikuasai.`);
+    else if(after%10===0)toast(pick([`<b>${after} kartu dikuasai${nm()}!</b> Tinggal ${tot-after} lagi di ${BN[n]}.`,`<b>Mantap${nm()}!</b> ${after} dari ${tot} kartu ${BN[n]} sudah di kotak 3.`]));}};
 
 function attachSwipe(){const el=$('#qc');if(!el)return;let x0=null;
   el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
@@ -2747,32 +2748,32 @@ window.go=function(v){if(v.startsWith('sesi-')){tab='pohon';QS={i:0,score:0,answ
 const DISC_T='Isi aplikasi ini disusun dari rekaman kajian dan syarah al-Bayan sebagai alat bantu belajar. Rujukan utama tetap penjelasan ustadz di kelas dan kitabnya. Bila ada yang berbeda, ikuti ustadz, dan beri tahu penyusun aplikasi agar diperbaiki.';
 const ASK=[
  {g:'Dicabut dari kuis karena jawabannya belum pasti',d:'Tiga hal ini sengaja tidak dijadikan soal berskor.',items:[
-  {q:'Menceboki anak kecil sampai telapak tangan menyentuh kemaluannya: batalkah wudhu?',n:'Matan menyebut kemaluan manusia secara umum. Kasus anak kecil tidak dibahas oleh ustadz.',r:'Sesi 1 · al-Bayan hlm. 70–75'},
-  {q:'Setelah mandi wajib ada bagian rambut yang belum terbasuh: cukup dibasuh bagian itu saja?',n:'Disimpulkan dari fardhu mandi (niat dan meratakan air), tidak dibahas oleh ustadz.',r:'Sesi 2 · al-Bayan hlm. 100–101'},
-  {q:'Thawaf qudum: apakah sunnah?',n:'Tidak disebut di matan maupun dalam kajian.',r:'Sesi 8 · al-Bayan hlm. 379–389'}]},
+  {q:'Menceboki anak kecil sampai telapak tangan menyentuh kemaluannya: batalkah wudhu?',n:'Matan menyebut kemaluan manusia secara umum. Kasus anak kecil tidak dibahas oleh ustadz.',r:'Wudhu · al-Bayan hlm. 70–75'},
+  {q:'Setelah mandi wajib ada bagian rambut yang belum terbasuh: cukup dibasuh bagian itu saja?',n:'Disimpulkan dari fardhu mandi (niat dan meratakan air), tidak dibahas oleh ustadz.',r:'Adab, mandi & hukum air · al-Bayan hlm. 100–101'},
+  {q:'Thawaf qudum: apakah sunnah?',n:'Tidak disebut di matan maupun dalam kajian.',r:'Puasa, haji & jual beli · al-Bayan hlm. 379–389'}]},
  {g:'Sengaja tidak dirinci atau tidak dimasukkan',d:'Rinciannya panjang atau belum dicek, jadi aplikasi tidak memberi kesimpulan.',items:[
-  {q:'Darah yang melewati batas haid atau nifas (istihadhah/mustahadhah): bagaimana rinciannya?',n:'Di aplikasi hanya diarahkan untuk bertanya, tanpa rincian.',r:'Sesi 4'},
-  {q:'Wanita yang darahnya sudah berhenti tetapi belum mandi: bolehkah melewati masjid?',n:'Ustadz hanya menyebut yang ikut halal: puasa, talak, dan bersuci dengan niat ibadah.',r:'Sesi 4'},
-  {q:'Najis yang dimaafkan: darah bisul/jerawat dan darah hewan yang darahnya tidak mengalir.',n:'Redaksi al-Bayan dan modul berbeda (al-Bayan: دم البثرات, modul: دم البراغيث). Ustadz menyebut keduanya.',r:'Sesi 4'},
-  {q:'Daftar mahram yang 18 (7 nasab, 7 persusuan, 4 pernikahan).',n:'Angka dan rincian dari penjelasan ustadz, belum dicek ke al-Bayan.',r:'Sesi 1'},
-  {q:'Urutan prioritas penerima zakat fitrah.',n:'Tidak dimasukkan karena belum dicocokkan dengan syarah.',r:'Sesi 7'},
-  {q:'Batas ucapan "sedikit" dalam shalat: ±4 kata (Ibnu Hajar) atau 6 kata (al-Qalyubi)?',n:'Hanya ada di kartu dan bukan kunci soal.',r:'Sesi 6'}]},
+  {q:'Darah yang melewati batas haid atau nifas (istihadhah/mustahadhah): bagaimana rinciannya?',n:'Di aplikasi hanya diarahkan untuk bertanya, tanpa rincian.',r:'Haid, nifas & syarat shalat'},
+  {q:'Wanita yang darahnya sudah berhenti tetapi belum mandi: bolehkah melewati masjid?',n:'Ustadz hanya menyebut yang ikut halal: puasa, talak, dan bersuci dengan niat ibadah.',r:'Haid, nifas & syarat shalat'},
+  {q:'Najis yang dimaafkan: darah bisul/jerawat dan darah hewan yang darahnya tidak mengalir.',n:'Redaksi al-Bayan dan modul berbeda (al-Bayan: دم البثرات, modul: دم البراغيث). Ustadz menyebut keduanya.',r:'Haid, nifas & syarat shalat'},
+  {q:'Daftar mahram yang 18 (7 nasab, 7 persusuan, 4 pernikahan).',n:'Angka dan rincian dari penjelasan ustadz, belum dicek ke al-Bayan.',r:'Wudhu'},
+  {q:'Urutan prioritas penerima zakat fitrah.',n:'Tidak dimasukkan karena belum dicocokkan dengan syarah.',r:'Jenazah & zakat'},
+  {q:'Batas ucapan "sedikit" dalam shalat: ±4 kata (Ibnu Hajar) atau 6 kata (al-Qalyubi)?',n:'Hanya ada di kartu dan bukan kunci soal.',r:'Pembatal, sujud, jamaah & Jum\'at'}]},
  {g:'Angka perkiraan dari penjelasan ustadz',d:'Ditulis dengan tanda ± dan tidak dijadikan kunci jawaban. Cek ke kitab atau tanyakan ke ustadz sebelum dipakai menghitung.',items:[
-  {q:'Nisab tanaman 300 sha′: ±600–750 kg.',n:'Bergantung berat 1 sha′ yang dipakai (ustadz menyebut sekitar 2 sampai 2,5 kg).',r:'Sesi 7'},
-  {q:'Nisab emas ±85 g dan perak ±595 g.',n:'Konversi dari 20 mitsqal dan 200 dirham.',r:'Sesi 7'},
-  {q:'Dua qullah ±200–216 liter.',n:'Ustadz menyebut beberapa versi; ambil yang lebih besar untuk berhati-hati.',r:'Sesi 2'},
-  {q:'Dua marhalah ±83 km, 300 hasta ±150 m, kedalaman kubur ±2,25 m, jarak menjauh ±1,5 m.',n:'Konversi dari penjelasan ustadz.',r:'Sesi 2, 6, 7'}]},
+  {q:'Nisab tanaman 300 sha′: ±600–750 kg.',n:'Bergantung berat 1 sha′ yang dipakai (ustadz menyebut sekitar 2 sampai 2,5 kg).',r:'Jenazah & zakat'},
+  {q:'Nisab emas ±85 g dan perak ±595 g.',n:'Konversi dari 20 mitsqal dan 200 dirham.',r:'Jenazah & zakat'},
+  {q:'Dua qullah ±200–216 liter.',n:'Ustadz menyebut beberapa versi; ambil yang lebih besar untuk berhati-hati.',r:'Adab, mandi & hukum air'},
+  {q:'Dua marhalah ±83 km, 300 hasta ±150 m, kedalaman kubur ±2,25 m, jarak menjauh ±1,5 m.',n:'Konversi dari penjelasan ustadz.',r:'Adab, mandi & hukum air; Pembatal, sujud, jamaah & Jum\'at; Jenazah & zakat'}]},
  {g:'Rincian dari penjelasan ustadz, bukan teks matan',d:'Ditulis mengikuti penjelasan ustadz. Belum dicek ke al-Bayan.',items:[
-  {q:'Akibat jimak saat ihram: umrah, haji sebelum dan sesudah tahallul awal, beserta kafaratnya.',n:'',r:'Sesi 8'},
-  {q:'Aturan lupa rukun shalat, urutan shalat bagi yang tak mampu berdiri, pengganti Fatihah, minimal rukuk, shalawat minimal.',n:'',r:'Sesi 5'},
-  {q:'Musafir harus sudah keluar daerah sebelum fajar agar boleh tidak berpuasa; fidyah 1 mud tidak dibagi dua orang; ibu hamil yang khawatir atas diri dan janin; wanita berhaji dengan wanita tepercaya.',n:'',r:'Sesi 8'},
-  {q:'Uang termasuk alat bayar ribawi.',n:'',r:'Sesi 8'}]}];
+  {q:'Akibat jimak saat ihram: umrah, haji sebelum dan sesudah tahallul awal, beserta kafaratnya.',n:'',r:'Puasa, haji & jual beli'},
+  {q:'Aturan lupa rukun shalat, urutan shalat bagi yang tak mampu berdiri, pengganti Fatihah, minimal rukuk, shalawat minimal.',n:'',r:'Rukun & sunnah shalat'},
+  {q:'Musafir harus sudah keluar daerah sebelum fajar agar boleh tidak berpuasa; fidyah 1 mud tidak dibagi dua orang; ibu hamil yang khawatir atas diri dan janin; wanita berhaji dengan wanita tepercaya.',n:'',r:'Puasa, haji & jual beli'},
+  {q:'Uang termasuk alat bayar ribawi.',n:'',r:'Puasa, haji & jual beli'}]}];
 function askHTML(){return ASK.map(G=>`<h2 style="margin-top:20px">${G.g}</h2><p class="muted">${G.d}</p><div class="stack" style="margin-top:10px">${G.items.map(x=>`<div class="card"><b>${x.q}</b>${x.n?`<p style="font-size:13.5px;margin-top:4px">${x.n}</p>`:''}<p class="muted" style="font-size:12px;margin-top:4px">${x.r}</p></div>`).join('')}</div>`).join('');}
 function viewTanya(){return `<h1>Tanyakan ke ustadz</h1><p class="muted">Bagian-bagian ini belum pasti atau belum dicek, jadi bisa jadi bahan bertanya langsung kepada ustadz.</p>${askHTML()}<p style="margin-top:18px"><a href="#tentang" onclick="window.scrollTo(0,0)">Tentang aplikasi ini</a></p>`;}
 function viewTentang(){return `<h1>Tentang aplikasi</h1>
  <div class="card" style="margin-top:14px"><p style="line-height:1.55">${DISC_T}</p></div>
  <h2 style="margin-top:20px">Dari mana isinya</h2>
- <p style="line-height:1.55">Bahan utamanya rekaman 8 sesi kajian al-Mukhtashar al-Lathif oleh Ustadz Abu Husain Agus Waluyo dan syarah al-Bayan wa at-Ta'rif. Soal kuis, kartu, pohon fasal, diagram alur, dan terjemah matan dirangkum dari takarir (caption) otomatis rekaman kajian dan dari al-Bayan, sehingga kata yang salah dengar atau salah tangkap mungkin ada.</p>
+ <p style="line-height:1.55">Bahan utamanya 8 rekaman kajian al-Mukhtashar al-Lathif oleh Ustadz Abu Husain Agus Waluyo dan syarah al-Bayan wa at-Ta'rif. Soal kuis, kartu, pohon fasal, diagram alur, dan terjemah matan dirangkum dari takarir (caption) otomatis rekaman kajian dan dari al-Bayan, sehingga kata yang salah dengar atau salah tangkap mungkin ada.</p>
  <p style="line-height:1.55;margin-top:8px">Teks Arab matan disalin dari cetakan al-Bayan dan belum dibaca ulang oleh orang lain. Untuk hafalan, ikuti kitab cetak bila ada selisih.</p>
  <p style="line-height:1.55;margin-top:8px">Aplikasi pendamping Daurah Akbar MIAN (Ma'had Imam An-Nawawi), 28–29 Nov 2026.</p>
  <h2 style="margin-top:20px">Data Anda</h2>
@@ -2787,6 +2788,7 @@ function infoCards(){return `<div class="card" style="margin-top:14px"><div styl
 function discCheck(){return;if(S.disc||document.getElementById('disc'))return;const d=document.createElement('div');d.id='disc';d.innerHTML=`<div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt" style="margin:0 0 8px">Sebelum mulai</h2><p style="line-height:1.55">${DISC_T}</p><div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="dbtn" onclick="discOk()">Mengerti</button><button class="dbtn2" onclick="discOk('tentang')">Selengkapnya</button></div></div>`;document.body.appendChild(d);}
 window.discOk=function(to){S.disc=1;save();const d=document.getElementById('disc');if(d)d.remove();if(to)go(to);};
 function render(){const v=current();let h='';
+  if((v.startsWith('sesi-')||v.startsWith('bab-')||v.startsWith('fasal-'))&&S.last!==v){S.last=v;save();}
   if(v==='peta')h=viewPeta();else if(v==='kunci')h=viewKunci();else if(v==='setelan')h=viewSetelan();else if(v==='tentang')h=viewTentang();else if(v==='catatan')h=viewCatatan();else if(v==='tanya')h=viewTanya();
   else if(v.startsWith('sesi-'))h=viewSesi(+v.split('-')[1]);
   else if(v.startsWith('bab-')&&TREE[v.slice(4)])h=viewBab(v.slice(4));
